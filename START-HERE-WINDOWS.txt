@@ -1,0 +1,41 @@
+
+1) Start MongoDB.
+2) Open 5 VS Code terminals and run the commands below from the StudySync folder.
+
+Terminal 1:
+cd backend
+Copy-Item .env.example .env
+npm install
+npm run dev
+
+Terminal 2:
+cd python-service
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app:app --reload --port 8000
+
+Terminal 3:
+cd ai-service
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app:app --reload --port 8001
+
+Terminal 4:
+cd frontend-react
+npm install
+npm run dev
+
+Terminal 5:
+cd admin-angular
+npm install
+npm start
+
+Open React: http://localhost:5173
+Open Angular: http://localhost:4200
+API: http://localhost:5000
+Python docs: http://localhost:8000/docs
+AI docs: http://localhost:8001/docs
+
+MCP is optional for the visual demo; setup is in mcp-server/README.md.
